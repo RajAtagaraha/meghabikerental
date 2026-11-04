@@ -3,6 +3,7 @@
 #
 #   ./deploy.sh            build + publish to GitHub Pages (gh-pages branch)
 #   ./deploy.sh cloudflare build + publish to Cloudflare Pages
+#   ./deploy.sh netlify    build + publish to Netlify (production)
 #
 # Only the contents of dist/ are ever published. docs/ and CLAUDE.md stay private.
 
@@ -13,6 +14,13 @@ if [ "$1" = "cloudflare" ]; then
   echo
   echo "Publishing to Cloudflare Pages..."
   npx wrangler pages deploy dist --project-name=meghabikerental --branch=main
+  exit 0
+fi
+
+if [ "$1" = "netlify" ]; then
+  echo
+  echo "Publishing to Netlify..."
+  npx netlify-cli deploy --prod --dir=dist
   exit 0
 fi
 

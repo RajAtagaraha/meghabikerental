@@ -15,7 +15,7 @@ cp index.html terms.html privacy.html dist/
 # crawler files
 cp robots.txt sitemap.xml dist/
 
-# Cloudflare Pages config
+# Cloudflare Pages / Netlify config (same file format on both)
 cp _headers _redirects dist/
 
 # static assets

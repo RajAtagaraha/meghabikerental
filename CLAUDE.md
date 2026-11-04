@@ -37,6 +37,7 @@ Deploy:
 ```
 ./deploy.sh                     # build + publish to GitHub Pages (gh-pages branch)
 ./deploy.sh cloudflare          # build + publish to Cloudflare Pages
+./deploy.sh netlify             # build + publish to Netlify (reads netlify.toml)
 ```
 
 `build.sh` assembles **only public files** into `dist/`. There is no compilation
@@ -56,8 +57,9 @@ terms.html              Terms & Conditions
 privacy.html            Privacy Policy
 robots.txt              Crawler rules
 sitemap.xml             Three URLs; update lastmod when pages change
-_headers                Cloudflare caching + security headers (GitHub ignores it)
-_redirects              Cloudflare apex -> www (GitHub ignores it)
+_headers                Cloudflare/Netlify caching + security headers (GitHub ignores it)
+_redirects              Cloudflare/Netlify apex -> www (GitHub ignores it)
+netlify.toml            Netlify: build with build.sh, publish dist/ only
 build.sh                Copies public files into dist/. Keeps docs private.
 deploy.sh               build + publish (GitHub Pages, or Cloudflare)
 dist/                   Build output. Gitignored. Never edit by hand.

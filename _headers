@@ -1,4 +1,4 @@
-# Cloudflare Pages headers.  Ignored by GitHub Pages, so it is safe to keep both.
+# Cloudflare Pages / Netlify headers.  Ignored by GitHub Pages, so it is safe to keep both.
 #
 # NOTE ON CACHING: asset filenames are NOT content-hashed (styles.css, not
 # styles.a1b2c3.css). A long immutable cache would leave visitors on a stale

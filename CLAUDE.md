@@ -55,8 +55,9 @@ index.html              Homepage — hero, fleet, rides, how it works, pickup,
                         enquiry form (#book), FAQ
 terms.html              Terms & Conditions
 privacy.html            Privacy Policy
+credits.html            Photo credits for the CC BY / CC BY-SA vehicle photos
 robots.txt              Crawler rules
-sitemap.xml             Three URLs; update lastmod when pages change
+sitemap.xml             Four URLs; update lastmod when pages change
 _headers                Cloudflare/Netlify caching + security headers (GitHub ignores it)
 _redirects              Cloudflare/Netlify apex -> www (GitHub ignores it)
 netlify.toml            Netlify: build with build.sh, publish dist/ only
@@ -67,8 +68,8 @@ assets/css/styles.css   Layout and components. Semantic tokens in :root.
 assets/css/themes.css   12 palettes + 5 finishes. Live theme is fixed on <html>.
 assets/js/data.js       Business details + fleet + prices. THE file owners edit.
 assets/js/main.js       Cards, filtering, WhatsApp links, enquiry form.
-assets/images/bikes/    Photos only for vehicles with photo:true (currently 2).
-                        The other six render inline SVG art from main.js.
+assets/images/bikes/    Photos only for vehicles with photo:true (currently 6).
+                        Ray ZR 125 and Xtreme 125R render inline SVG art.
 assets/images/places/   Destination + hero photography, all CC0 / public domain
 docs/                   PRD, DECISIONS, HANDOVER, and the two audit scripts.
                         NEVER published — build.sh excludes it.
@@ -94,16 +95,20 @@ These exist to stop confident wrong answers. They matter more than style.
    directly into HTML.
 6. **Images must carry a licence you can name.** Photos currently in use come
    from Wikimedia Commons under CC0 / CC BY / CC BY-SA. Never add an image found
-   through a general image search or a manufacturer press kit.
-   **Every image on this site is CC0 or public domain, and there is deliberately
-   no attribution anywhere.** Do not add an image that requires credit — if a
-   photo would need an attribution line, it does not go on this site. The owner
-   removed the credits block for this reason.
+   through a general image search, a store listing (Amazon, Flipkart) or a
+   manufacturer press kit — crediting the owner does not grant a licence.
+   **Attribution is allowed** (owner decision 2026-11-04): CC BY / CC BY-SA
+   photos are credited on `credits.html`, linked from every footer. A new
+   attributed photo must be added there (author, source link, licence, and the
+   "modified" note) or its licence is breached. NonCommercial (NC) and
+   NoDerivatives (ND) images are never usable here.
+   **Blur number plates and bystanders' faces** before a photo goes on the site.
 7. **Never show a bike we do not rent.** A card's photo must be the actual model.
-   Only the Meteor 350 and Himalayan have CC0 photographs; the other six use
-   `photo: false`, which renders the inline illustration plus a "Photo on request"
+   Six vehicles have photographs. The Ray ZR 125 and Xtreme 125R have no
+   commercially usable photo (Commons and Openverse searched 2026-11-04), so
+   they use `photo: false`: the inline illustration plus a "Photo on request"
    badge linking to WhatsApp. Do not substitute a lookalike to make the grid
-   uniform, and do not use a NonCommercial or attribution-required image.
+   uniform. Owner photos of the real fleet should replace any of these.
 8. **The enquiry form must stay client-side.** `#book` composes a `wa.me` link
    in the browser and opens WhatsApp. It has no `action`, sends no `fetch`, and
    uses no third-party form service. Do not add one — that would put customer
@@ -130,8 +135,8 @@ These exist to stop confident wrong answers. They matter more than style.
 - Placeholder vehicle art is inlined as SVG by `main.js`, not loaded as a file,
   so it inherits `--accent`. Do not turn it back into an `<img>`.
 - **The live theme is `data-palette="carbon" data-finish="water"`, set on the
-  `<html>` tag of all three pages.** To restyle the whole site, change those two
-  attributes in the three files — nothing else. The theme picker was removed at
+  `<html>` tag of all four pages.** To restyle the whole site, change those two
+  attributes in the four files — nothing else. The theme picker was removed at
   handover; there is no theme.js and no localStorage involved any more.
 - A new palette must be added in two places or it will half-work: the token block
   in themes.css, and — if it is dark — every selector list in themes.css

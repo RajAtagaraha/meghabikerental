@@ -390,3 +390,41 @@ so it is correct on first paint with no flash, and correct with JS disabled.
 `rgb(13,15,17)`, card `rgba(...,0.72)` with `blur(14px) saturate(1.5)`, accent
 button `rgb(216,31,42)`, no `.tp` element in the DOM, 8 cards, 4 destinations,
 form present.
+
+## 2026-11-04 — Attribution allowed again; four vehicles get licensed photos
+
+**Supersedes** "Attribution-required photos removed; site is now credit-free"
+(2026-08-24).
+
+**Context.** The owner asked for photographs of all six illustrated vehicles,
+said credits are acceptable, and asked for number plates to be hidden. They had
+first dropped seven images into `assets/images/bikes/` taken from Amazon,
+Flipkart, bike-listing sites and manufacturer renders. Those were **not used**:
+no licence, and crediting the owner of a copyrighted photo does not grant one.
+They were moved out of the repo to
+`~/Downloads/megha-unlicensed-bike-images/` so they can never be published.
+
+**What was searched.** Wikimedia Commons and Openverse, filtered to licences
+that allow commercial use and modification.
+
+| Vehicle | Source | Licence | Edits |
+|---|---|---|---|
+| Classic 350 | Samihasib, Commons | CC BY-SA 4.0 | crop, resize, light smoothing for size |
+| FZ-S 155 | Ganesh Mohan T, Commons | CC BY-SA 4.0 | crop, resize, two showroom staff blurred |
+| NTorq 125 | M.parvage, Commons | CC BY 4.0 | resize, a neighbouring bike's plate and two visitors blurred |
+| Xpulse 200 | Crazyranga, Commons | CC BY-SA 4.0 | crop, resize, front number plate pixelated and blurred |
+
+All are 1200x900 JPEG under 200 KB. The Classic, NTorq and Xpulse are the same
+source photos the site used before 2026-08-24.
+
+**No usable photo exists** of the Yamaha Ray ZR 125 or Hero Xtreme 125R on either
+source. Those two keep `photo: false` (illustration plus "Photo on request").
+
+**Credits.** `credits.html` is restored, linked from every footer and listed in
+the sitemap. It names author, source link and licence for each photo, says the
+images were modified, and states that adaptations of CC BY-SA photos are shared
+under CC BY-SA 4.0. CC BY-SA 4.0 §3(a)(2) allows attribution via a linked page.
+
+**Caveat.** The FZ-S photo is the current-generation FZ-S; the PRD still flags
+the owner's "Yamaha HSR 155" as an unconfirmed reading. If the fleet bike is a
+different model, swap the photo back to the illustration.

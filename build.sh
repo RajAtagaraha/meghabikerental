@@ -10,7 +10,7 @@ rm -rf dist
 mkdir -p dist
 
 # pages
-cp index.html terms.html privacy.html dist/
+cp index.html terms.html privacy.html credits.html dist/
 
 # crawler files
 cp robots.txt sitemap.xml dist/

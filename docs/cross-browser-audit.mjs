@@ -1,7 +1,7 @@
 import { chromium, firefox, webkit, devices } from 'playwright';
 
 const BASE = process.env.BASE || 'http://localhost:8000';
-const PAGES = ['index.html','terms.html','privacy.html'];
+const PAGES = ['index.html','terms.html','privacy.html','credits.html'];
 
 // real device descriptors ship with Playwright (correct UA, DPR, viewport, touch)
 const PROFILES = [

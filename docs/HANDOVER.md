@@ -32,19 +32,15 @@ these three values, so changing them here changes them everywhere.
 
 ### 2. Photograph your fleet (highest-impact remaining task)
 
-Only two vehicles have photographs — **Royal Enfield Meteor 350** and
-**Royal Enfield Himalayan**. Both are CC0, so no credit is needed.
+Six vehicles have photographs. The Meteor 350 and Himalayan are CC0. The
+Classic 350, FZ-S 155, NTorq 125 and Xpulse 200 are Creative Commons photos from
+Wikimedia Commons, credited on the **Photo credits** page (`credits.html`), with
+number plates and passers-by blurred. They show the right model, but not your
+actual bikes.
 
-The other six show a themed illustration with a **"Photo on request"** badge that
-opens WhatsApp asking for photos of that bike:
-
-Classic 350 · Yamaha FZ-S 155 · Yamaha Ray ZR 125 · TVS NTorq 125 ·
-Hero Xtreme 125R · Hero Xpulse 200
-
-Licensed photographs of the Classic 350, NTorq 125 and Xpulse 200 do exist, but
-they require attribution, and photos of the FZ-S 155, Ray ZR 125 and
-Xtreme 125R do not exist under any commercial-friendly licence at all. Rather
-than carry a credits block, the decision was to show no photo.
+Two vehicles still show a themed illustration with a **"Photo on request"**
+badge that opens WhatsApp asking for photos of that bike: **Yamaha Ray ZR 125**
+and **Hero Xtreme 125R**. No licensed photo of either exists.
 
 **So: photograph your own bikes.** It is the single biggest visual improvement
 left, and renters convert better on seeing the actual vehicle anyway.
@@ -57,10 +53,11 @@ left, and renters convert better on seeing the actual vehicle anyway.
 
 That is the whole process — the badge disappears and the photo appears.
 
-**Never add an image that requires attribution.** Every image on the site is
-currently CC0 or public domain and the site carries no credits. Do not use
-Google Images results, manufacturer press kits, or anything licensed
-`by`, `by-sa`, `by-nc` or `by-nd`.
+**Only use photos you took or that carry a licence allowing commercial use.**
+Do not use Google Images results, Amazon or Flipkart listing photos, or
+manufacturer press kits: crediting the photographer does not make them legal to
+use. Never use anything licensed `by-nc` or `by-nd`. If you replace a credited
+photo with your own, remove its line from `credits.html`.
 
 ### 2c. How the enquiry form works
 
@@ -106,7 +103,7 @@ It is set on one line at the top of `index.html`, `terms.html` and
 <html lang="en-IN" data-palette="carbon" data-finish="water">
 ```
 
-To restyle the entire site later, change those two words in those three files.
+To restyle the entire site later, change those two words in those four files (index, terms, privacy, credits).
 Nothing else. The available options are listed at the top of
 `assets/css/themes.css`:
 

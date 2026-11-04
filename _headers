@@ -1,9 +1,11 @@
 # Cloudflare Pages / Netlify headers.  Ignored by GitHub Pages, so it is safe to keep both.
 #
 # NOTE ON CACHING: asset filenames are NOT content-hashed (styles.css, not
-# styles.a1b2c3.css). A long immutable cache would leave visitors on a stale
-# stylesheet after a deploy. Durations below are deliberately short for code and
-# longer only for images, which change rarely and get a new filename when they do.
+# styles.a1b2c3.css), so CSS and JS use max-age=0 + must-revalidate: the browser
+# asks every time and gets a cheap 304 when nothing changed. A max-age of 3600
+# left visitors (and the owner) on the old stylesheet and data.js for up to an
+# hour after a deploy. Images stay cached longer; they get a new filename when
+# they change.
 
 /*
   X-Content-Type-Options: nosniff
@@ -13,10 +15,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/css/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/js/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/images/*
   Cache-Control: public, max-age=604800

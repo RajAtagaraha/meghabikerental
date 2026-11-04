@@ -468,3 +468,15 @@ foreign origin, honeypot, bad input, CRM refusing or down).
 **Not covered:** the floating WhatsApp button and direct chats bypass the form,
 so they are not registered. Only option 1 catches those. The function runs only
 on Netlify; on GitHub Pages or Cloudflare the post 404s and only WhatsApp works.
+
+## 2026-11-04 — Visible TBDs removed; four policies decided
+
+The owner gave four answers (full damage repair cost paid by the rider; Indian
+government photo ID only, required to book; Meghalaya only; minimum age is
+whatever a valid licence requires) and asked for the rest of the `TBD`s to be
+taken off the live site. Undecided figures (deposit, pickup charge, late fee,
+cancellation, payment) now read "confirmed when you book" rather than a guessed
+number, and the Draft notices on terms.html and privacy.html were removed. The
+list of still-unknown facts is in PRD.md. terms.html has not been checked by a
+lawyer.
+

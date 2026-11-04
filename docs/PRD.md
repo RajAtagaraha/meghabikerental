@@ -84,22 +84,31 @@ The FZ-S 155 reading is **unconfirmed** — it may be an Aerox 155 or R15. Verif
   pump. All fuel used during the rental is at the rider's cost; unused fuel is not
   refunded. Confirmed by owner 2026-08-24.
 
-## Domain facts still TBD — blocking a clean launch
+## Domain facts — owner answers 2026-11-04
 
+Decided by the owner and now on the site:
+- Damage: the rider pays the full cost of repairing any damage.
+- ID: required to book; only Indian government photo ID is accepted (so the
+  foreign-nationals clause was removed from terms.html).
+- Area: vehicles may be ridden only within Meghalaya.
+- Minimum age: no separate limit; a valid driving licence for the vehicle is
+  the requirement.
+
+Still undecided. On 2026-11-04 the owner asked for the visible `TBD`s to go, so
+the site now says these are "confirmed when you book" instead of stating a
+figure. They are still unknown — do not invent them. When the owner gives one,
+put the real value on the page (and the FAQ schema, if that answer is in it):
 - Hotel pickup/drop charge
 - Security deposit amount, and refund timeline
-- Minimum and maximum rental duration
+- Minimum and maximum rental duration; kilometre limit
 - Late return charge and grace period
 - Cancellation and no-show policy
-- Whether the vehicle may leave Meghalaya
-- Rider minimum age
-- Damage liability tiers
 - Payment method (advance, on pickup, cash, UPI)
+- Theft / total-loss liability; any insurance beyond third-party
+- Document retention period; where records are stored (privacy.html 6-7)
 - Business street address — omitted for now; adding it materially improves local
   search ranking, so get it if a physical shopfront exists
 - Operating hours (currently assumed 08:00–20:00 daily in the JSON-LD)
-
-Every one of these appears as a visible `TBD` on the site or in terms.html.
 
 ## Open questions
 

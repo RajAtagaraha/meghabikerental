@@ -374,8 +374,11 @@ p  { margin: 0 0 1em; }
 }
 
 /* --- floating whatsapp -------------------------------------------------- */
+/* bottom: 84px clears Netlify's free-plan "Powered by Netlify" badge, a 64px-tall
+   iframe pinned to the bottom-right corner that cannot be turned off without a
+   paid plan. If the site moves off Netlify or upgrades, this can go back to 18px. */
 .fab {
-  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  position: fixed; right: 18px; bottom: 84px; z-index: 90;
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 48px; padding: 13px 20px; border-radius: 999px;
   background: var(--accent); color: var(--accent-ink);

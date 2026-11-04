@@ -386,6 +386,13 @@ p  { margin: 0 0 1em; }
   box-shadow: 0 8px 26px rgba(180,80,47,.40);
 }
 .fab:hover { background: var(--accent-2); color: #fff; }
+/* Call button stacks above the WhatsApp one (84px + 50px + 10px gap).
+   Outlined so WhatsApp stays the main action. */
+.fab--call {
+  bottom: 144px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line);
+}
 .fab__text { display: none; }
 @media (min-width: 480px) { .fab__text { display: inline; } }
 

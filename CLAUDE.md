@@ -7,7 +7,9 @@ If something here goes out of date, fix it in the same change that made it so.
 
 A static, customer-facing website for **Megha Bike Rental**, a bike and scooter
 rental business in Shillong, Meghalaya. Customers browse the fleet and enquire via
-WhatsApp. There is no online booking, no payments, no backend, no database.
+WhatsApp. There is no online booking, no payments and no database. The one
+piece of backend is a Netlify function that registers form enquiries in the
+MyTourOS CRM (see rule 8).
 
 Live domain: **https://www.meghabikerental.com**
 
@@ -61,6 +63,7 @@ sitemap.xml             Four URLs; update lastmod when pages change
 _headers                Cloudflare/Netlify caching + security headers (GitHub ignores it)
 _redirects              Cloudflare/Netlify apex -> www (GitHub ignores it)
 netlify.toml            Netlify: build with build.sh, publish dist/ only
+netlify/functions/      enquiry.mjs: POST /api/enquiry -> MyTourOS CRM. Netlify only.
 build.sh                Copies public files into dist/. Keeps docs private.
 deploy.sh               build + publish (GitHub Pages, or Cloudflare)
 dist/                   Build output. Gitignored. Never edit by hand.
@@ -109,10 +112,17 @@ These exist to stop confident wrong answers. They matter more than style.
    they use `photo: false`: the inline illustration plus a "Photo on request"
    badge linking to WhatsApp. Do not substitute a lookalike to make the grid
    uniform. Owner photos of the real fleet should replace any of these.
-8. **The enquiry form must stay client-side.** `#book` composes a `wa.me` link
-   in the browser and opens WhatsApp. It has no `action`, sends no `fetch`, and
-   uses no third-party form service. Do not add one — that would put customer
-   names and phone numbers through a server this site does not have.
+8. **Form enquiries go to MyTourOS, then WhatsApp** (owner decision 2026-11-04).
+   On submit, `main.js` posts the enquiry to `/api/enquiry` (fire-and-forget,
+   `keepalive`), then opens the `wa.me` link exactly as before. The Netlify
+   function `netlify/functions/enquiry.mjs` validates it and forwards it to
+   MyTourOS with `CRM_INGEST_KEY`, a Netlify environment variable. **Never put
+   the CRM key in the page or the repo.** The post must never block or replace
+   WhatsApp: a CRM outage cannot be allowed to lose an enquiry. Phone rules in
+   `main.js` (`validPhone`) and the function (`phone`) must stay identical.
+   The function only exists on Netlify; on GitHub Pages or Cloudflare the post
+   404s silently and only WhatsApp works. If the form collects a new field,
+   update privacy.html section 1b. No third-party form service, ever.
 9. **Report honestly.** If something is untested, say so. Do not claim the site
    works unless you actually rendered it.
 10. **Stay in scope.** No refactors, dependencies, or restructuring as a side

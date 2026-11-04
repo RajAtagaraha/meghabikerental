@@ -11,8 +11,8 @@ Everything needed to take this site live and hand it to the owner.
 Both are live in `assets/js/data.js`:
 
 ```js
-whatsapp:     '918855853857',
-phoneDisplay: '+91 88558 53857',
+whatsapp:     '918798236565',
+phoneDisplay: '+91 87982 36565',
 email:        'meghabikerental@gmail.com',
 ```
 
@@ -23,7 +23,7 @@ these three values, so changing them here changes them everywhere.
 **Before launch, actually test both:**
 
 - Open the site on a phone and tap a "Check availability" button. WhatsApp should
-  open a chat to +91 88558 53857 with the vehicle name and rate pre-filled. Send
+  open a chat to +91 87982 36565 with the vehicle name and rate pre-filled. Send
   it and confirm it arrives.
 - Send a test email to `meghabikerental@gmail.com` and confirm it arrives.
   (This was originally given as `gail.com`; it was corrected to `gmail.com` on
@@ -61,17 +61,34 @@ photo with your own, remove its line from `credits.html`.
 
 ### 2c. How the enquiry form works
 
-The **Book** section composes a WhatsApp message from what the visitor types and
-opens WhatsApp with it pre-written. **Nothing is transmitted from the website** —
-there is no server, no database, no email. The visitor presses send themselves,
-so the enquiry reaches you as an ordinary WhatsApp message.
+When a visitor presses **Send enquiry and open WhatsApp**, two things happen:
 
-What you receive:
+1. The enquiry is **registered in MyTourOS** as a new website enquiry: name,
+   phone, vehicle, dates, riders, hotel, notes and estimate. If they came from
+   an advert, the campaign name comes too.
+2. WhatsApp opens with the same details written out, and they press send.
+
+Step 1 is silent and never blocks step 2. If MyTourOS is down, the customer
+still reaches you on WhatsApp.
+
+**One-time setup: the MyTourOS key.** Until this is done, step 1 does nothing.
+
+1. In MyTourOS, open the Megha Bike Rental agency → **CRM Settings → Website
+   enquiries** → create a key. Copy it; it starts `tos_live_` and is shown once.
+2. In Netlify → **Site configuration → Environment variables** → add
+   `CRM_INGEST_KEY` with that value, scoped to Functions.
+3. **Deploys → Trigger deploy**, then send a test enquiry from the live site
+   and check it appears in MyTourOS.
+
+Never paste the key into any file in this project.
+
+What you receive on WhatsApp:
 
 ```
 Hi Megha Bike Rental, I would like to check availability.
 
 Name: Asha Kumar
+Phone: 98765 43210
 Vehicle: Royal Enfield Classic 350 (₹1399/day)
 Pickup: 10 Sep 2026 at 09:00
 Return: 13 Sep 2026
@@ -88,8 +105,10 @@ deposit or hotel-delivery charge, and the message says "estimated" for that
 reason. If you add extra charges, say so when you reply.
 
 Tapping "Check availability" on a vehicle card scrolls to this form and
-preselects that vehicle. The floating green button is still a direct chat for
-people who just want to ask a question.
+preselects that vehicle. The floating WhatsApp button is still a direct chat for
+people who just want to ask a question. Those chats are **not** registered in
+MyTourOS; add them there yourself, or connect the WhatsApp number to MyTourOS
+through the WhatsApp Cloud API later.
 
 ### 2b. The theme is locked in
 

@@ -8,3 +8,9 @@
 [build]
   command = "sh build.sh"
   publish = "dist"
+
+# POST /api/enquiry registers form enquiries in MyTourOS. The function lives
+# outside dist/, so it is never served as a file. Needs CRM_INGEST_KEY set in
+# Netlify → Site configuration → Environment variables.
+[functions]
+  directory = "netlify/functions"

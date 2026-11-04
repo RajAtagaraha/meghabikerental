@@ -22,7 +22,8 @@ Domain: https://www.meghabikerental.com
 ## MVP scope — built
 
 - Homepage with hero, fleet grid, how-it-works, hotel pickup, enquiry form, FAQ
-- Enquiry form that composes a WhatsApp message client-side (no backend)
+- Enquiry form that registers the enquiry in MyTourOS (Netlify function) and
+  opens WhatsApp with the details pre-written
 - 8 vehicles as cards, filterable by category
 - WhatsApp CTA on every card, pre-filled with the vehicle name and price
 - Floating WhatsApp button, persistent
@@ -69,9 +70,11 @@ The FZ-S 155 reading is **unconfirmed** — it may be an Aerox 155 or R15. Verif
 
 ## Service model — confirmed
 
-- Enquiry and booking happen over WhatsApp, not on the site.
+- Enquiry and booking happen over WhatsApp, not on the site. Form enquiries are
+  also registered in the MyTourOS CRM (owner decision 2026-11-04).
 - Hotel pickup and drop is offered, **with a charge that varies by distance**.
-- **WhatsApp / phone: +91 88558 53857.** Confirmed by owner 2026-08-24.
+- **WhatsApp / phone: +91 87982 36565.** Changed by owner 2026-11-04
+  (was +91 88558 53857).
 - **Guest communications email: meghabikerental@gmail.com.** Given as
   `gail.com`, corrected to `gmail.com` on the owner's instruction 2026-08-24.
 - **Helmets: two provided with every bike**, free of charge — one rider, one

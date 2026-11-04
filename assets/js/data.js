@@ -14,10 +14,10 @@ const BUSINESS = {
 
   /* WhatsApp number in international format: country code + number,
      digits only, no +, no spaces, no dashes. */
-  whatsapp: '918855853857',
+  whatsapp: '918798236565',
 
   /* Shown to customers. Can include formatting. */
-  phoneDisplay: '+91 88558 53857',
+  phoneDisplay: '+91 87982 36565',
 
   /* Guest communications address. */
   email: 'meghabikerental@gmail.com',

@@ -285,8 +285,8 @@
         <span class="eyebrow">Book</span>
         <h2>Send us your dates</h2>
         <p>
-          Fill this in and it opens WhatsApp with your details already written.
-          Nothing is sent until you press send in WhatsApp yourself.
+          Fill this in and we register your enquiry, then WhatsApp opens with
+          your details already written so you can send them straight to us.
         </p>
       </div>
 
@@ -297,6 +297,13 @@
             <input id="f-name" name="name" type="text" autocomplete="name"
                    required maxlength="60" placeholder="Full name">
             <span class="field__err" data-err-for="f-name"></span>
+          </p>
+
+          <p class="field">
+            <label for="f-phone">Phone / WhatsApp number <span aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                   required maxlength="20" placeholder="98765 43210">
+            <span class="field__err" data-err-for="f-phone"></span>
           </p>
 
           <p class="field">
@@ -343,20 +350,26 @@
                     placeholder="Licence type, riding experience, questions&hellip;"></textarea>
         </p>
 
+        <div hidden>
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
         <p class="form__summary" id="form-summary" role="status" aria-live="polite"></p>
 
-        <button class="btn btn--wa btn--block" type="submit">Open WhatsApp with these details</button>
+        <button class="btn btn--wa btn--block" type="submit">Send enquiry and open WhatsApp</button>
 
         <p class="form__note">
-          This form does not send anything by itself. It opens WhatsApp on your
-          device with the message written out, so you can check it and press send.
+          Your name, phone number and trip details go to our booking system so we
+          can follow up, and WhatsApp opens with the same details for you to send.
+          See our <a href="privacy.html">Privacy Policy</a>.
         </p>
 
         <noscript>
           <p class="form__note">
             This form needs JavaScript. Message us directly on
             <a data-wa href="#">WhatsApp</a> or call
-            <a data-phone href="#">+91 88558 53857</a> with your dates.
+            <a data-phone href="#">+91 87982 36565</a> with your dates.
           </p>
         </noscript>
       </form>
@@ -390,7 +403,7 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a data-phone href="#">+91 88558 53857</a></li>
+          <li><a data-phone href="#">+91 87982 36565</a></li>
           <li><a data-wa href="#">WhatsApp us</a></li>
           <li><a data-email href="#">meghabikerental@gmail.com</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
@@ -424,7 +437,7 @@
       "name": "Megha Bike Rental",
       "url": "https://www.meghabikerental.com/",
       "email": "meghabikerental@gmail.com",
-      "telephone": "+918855853857",
+      "telephone": "+918798236565",
       "description": "Bike and scooter rentals in Shillong, Meghalaya. Royal Enfield, Yamaha, Hero and TVS vehicles from Rs 899 per day, with hotel pickup and drop available.",
       "image": "https://www.meghabikerental.com/assets/images/og-cover.svg",
       "priceRange": "₹₹",

@@ -428,3 +428,43 @@ under CC BY-SA 4.0. CC BY-SA 4.0 §3(a)(2) allows attribution via a linked page.
 **Caveat.** The FZ-S photo is the current-generation FZ-S; the PRD still flags
 the owner's "Yamaha HSR 155" as an unconfirmed reading. If the fleet bike is a
 different model, swap the photo back to the illustration.
+
+## 2026-11-04 — Phone number changed; form enquiries registered in MyTourOS
+
+**Phone.** WhatsApp and phone changed to **+91 87982 36565** on the owner's
+instruction (was +91 88558 53857). Changed in `BUSINESS` in data.js, the no-JS
+fallback text in index/terms/privacy, and the JSON-LD `telephone`.
+
+**MyTourOS.** Owner asked that every enquiry be registered in MyTourOS, their
+travel CRM. **Supersedes** the 2026-08-25 "fully static" form decision and the
+old rule 8.
+
+Options considered:
+1. WhatsApp Cloud API webhook into MyTourOS: no site change and catches every
+   chat, but needs Meta Business verification and moving the number to the
+   Cloud API. Not done now; still worth doing later for chats that skip the form.
+2. **Chosen:** a Netlify function. The form posts to `/api/enquiry`; the
+   function holds the per-agency key (`CRM_INGEST_KEY`, a Netlify env var) and
+   forwards to `https://www.mytouros.com/api/crm/enquiries`.
+3. Browser posting straight to MyTourOS: rejected, the key would be public.
+
+**Design.**
+- The post is fire-and-forget with `keepalive`. WhatsApp opens immediately,
+  whatever happens to the post.
+- A required **phone field** was added: MyTourOS refuses an enquiry without a
+  valid phone, and the form had none. Indian mobiles (with or without +91 / 0)
+  or any international number with + / 00.
+- Abuse controls: Origin allow-list (live domain, the netlify.app domain and
+  its deploy previews), a hidden honeypot field, 4 KB body limit, field
+  validation and length caps. The key never reaches the browser.
+- `utm_campaign`, `utm_medium` and `gclid` from the landing URL are kept in
+  sessionStorage for the visit and sent with the enquiry, for ad attribution.
+- Page copy, the button label and privacy.html (new section 1b, section 5)
+  now say what is sent and where.
+
+**Verified locally** against a mock CRM: 16/16 cases (forwarding, key missing,
+foreign origin, honeypot, bad input, CRM refusing or down).
+
+**Not covered:** the floating WhatsApp button and direct chats bypass the form,
+so they are not registered. Only option 1 catches those. The function runs only
+on Netlify; on GitHub Pages or Cloudflare the post 404s and only WhatsApp works.

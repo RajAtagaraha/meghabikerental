@@ -196,9 +196,49 @@
 
   /* --- enquiry form ------------------------------------------------------- */
   /*
-     Static by design: nothing is transmitted from this page. The form composes
-     a wa.me link and hands it to WhatsApp, where the visitor presses send.
+     On submit the enquiry is posted to /api/enquiry (a Netlify function that
+     registers it in the MyTourOS CRM), then WhatsApp opens with the same details.
+     The post is fire-and-forget: if it fails, WhatsApp still opens, so a CRM
+     outage can never cost an enquiry.
   */
+
+  /* Indian mobiles with or without +91 / 0, or an international number written
+     with + or 00. Must match phone() in netlify/functions/enquiry.mjs. */
+  function validPhone(value) {
+    var raw = String(value || '').trim();
+    var d = raw.replace(/\D/g, '');
+    var intl = raw.charAt(0) === '+' || d.indexOf('00') === 0;
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (intl && d.indexOf('91') !== 0) return /^\d{8,15}$/.test(d);
+    if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    return /^[6-9]\d{9}$/.test(d);
+  }
+
+  /* Ad attribution: remember utm_* / gclid from the landing URL for this visit,
+     so an enquiry made a few pages later is still credited to the campaign. */
+  var CAMPAIGN_KEY = 'mbr-campaign';
+  function rememberCampaign() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var c = { utmCampaign: q.get('utm_campaign'), utmMedium: q.get('utm_medium'), gclid: q.get('gclid') };
+      if (c.utmCampaign || c.utmMedium || c.gclid) sessionStorage.setItem(CAMPAIGN_KEY, JSON.stringify(c));
+    } catch (e) { /* storage blocked: attribution is a nice-to-have */ }
+  }
+  function campaign() {
+    try { return JSON.parse(sessionStorage.getItem(CAMPAIGN_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function registerEnquiry(data) {
+    try {
+      fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        keepalive: true,
+      }).catch(function () {});
+    } catch (e) { /* very old browser: WhatsApp still opens */ }
+  }
 
   function iso(d) {
     var m = String(d.getMonth() + 1);
@@ -280,10 +320,16 @@
 
     function validate() {
       var ok = true;
-      ['f-name','f-pickup','f-return'].forEach(function (id) { setError(id, ''); });
+      ['f-name','f-phone','f-pickup','f-return'].forEach(function (id) { setError(id, ''); });
 
       var name = document.getElementById('f-name');
       if (!name.value.trim()) { setError('f-name', 'Please tell us your name.'); ok = false; }
+
+      var phone = document.getElementById('f-phone');
+      if (!phone.value.trim()) { setError('f-phone', 'Please add your phone number.'); ok = false; }
+      else if (!validPhone(phone.value)) {
+        setError('f-phone', 'Enter a 10-digit mobile number, or + and country code.'); ok = false;
+      }
 
       if (!pickup.value) { setError('f-pickup', 'Choose a pickup date.'); ok = false; }
       else if (pickup.value < today) { setError('f-pickup', 'Pickup cannot be in the past.'); ok = false; }
@@ -307,16 +353,32 @@
       var n = nights(pickup.value, ret.value);
       var hotel = document.getElementById('f-hotel').value.trim();
       var notes = document.getElementById('f-notes').value.trim();
+      var name = document.getElementById('f-name').value.trim();
+      var phone = document.getElementById('f-phone').value.trim();
+      var time = document.getElementById('f-time').value || '09:00';
+      var riders = document.getElementById('f-riders').value;
+      var c = campaign();
+
+      registerEnquiry({
+        name: name, phone: phone,
+        vehicle: bike ? bike.name : '',
+        pickup: pickup.value, 'return': ret.value, time: time, riders: riders,
+        hotel: hotel, notes: notes,
+        estimate: bike ? bike.price * n : null,
+        utmCampaign: c.utmCampaign, utmMedium: c.utmMedium, gclid: c.gclid,
+        website: document.getElementById('f-website').value,
+      });
 
       var lines = [];
       lines.push('Hi ' + BUSINESS.name + ', I would like to check availability.');
       lines.push('');
-      lines.push('Name: ' + document.getElementById('f-name').value.trim());
+      lines.push('Name: ' + name);
+      lines.push('Phone: ' + phone);
       lines.push('Vehicle: ' + (bike ? bike.name + ' (\u20B9' + bike.price + '/day)' : 'Not decided — please suggest'));
-      lines.push('Pickup: ' + prettyDate(pickup.value) + ' at ' + (document.getElementById('f-time').value || '09:00'));
+      lines.push('Pickup: ' + prettyDate(pickup.value) + ' at ' + time);
       lines.push('Return: ' + prettyDate(ret.value));
       lines.push('Duration: ' + n + (n === 1 ? ' day' : ' days'));
-      lines.push('Riders: ' + document.getElementById('f-riders').value);
+      lines.push('Riders: ' + riders);
       if (bike) lines.push('Estimated total: \u20B9' + (bike.price * n).toLocaleString('en-IN'));
       lines.push('Hotel pickup: ' + (hotel ? hotel : 'Not needed'));
       if (notes) lines.push('Notes: ' + notes);
@@ -357,6 +419,7 @@
 
     wireStaticLinks();
     initForm();
+    rememberCampaign();
     decorateTrust();
 
     /* Loud console warning if the placeholder number was never replaced. */

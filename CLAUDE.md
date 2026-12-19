@@ -71,8 +71,9 @@ assets/css/styles.css   Layout and components. Semantic tokens in :root.
 assets/css/themes.css   12 palettes + 5 finishes. Live theme is fixed on <html>.
 assets/js/data.js       Business details + fleet + prices. THE file owners edit.
 assets/js/main.js       Cards, filtering, WhatsApp links, enquiry form.
-assets/images/bikes/    Photos only for vehicles with photo:true (currently 6).
-                        Ray ZR 125 and Xtreme 125R render inline SVG art.
+assets/images/bikes/    Photos only for vehicles with photo:true (currently 4).
+                        FZ-S 155, Ray ZR 125, NTorq 125 and Xtreme 125R
+                        render inline SVG art.
 assets/images/places/   Destination + hero photography, all CC0 / public domain
 docs/                   PRD, DECISIONS, HANDOVER, and the two audit scripts.
                         NEVER published — build.sh excludes it.
@@ -107,9 +108,10 @@ These exist to stop confident wrong answers. They matter more than style.
    NoDerivatives (ND) images are never usable here.
    **Blur number plates and bystanders' faces** before a photo goes on the site.
 7. **Never show a bike we do not rent.** A card's photo must be the actual model.
-   Six vehicles have photographs. The Ray ZR 125 and Xtreme 125R have no
-   commercially usable photo (Commons and Openverse searched 2026-11-04), so
-   they use `photo: false`: the inline illustration plus a "Photo on request"
+   Four vehicles have photographs. The Ray ZR 125 and Xtreme 125R have no
+   commercially usable photo (Commons and Openverse searched 2026-11-04); the
+   FZ-S 155 and NTorq 125 showroom photos were dropped 2026-12-19 (dealer
+   posters in frame). All four use `photo: false`: the inline illustration plus a "Photo on request"
    badge linking to WhatsApp. Do not substitute a lookalike to make the grid
    uniform. Owner photos of the real fleet should replace any of these.
 8. **Form enquiries go to MyTourOS, then WhatsApp** (owner decision 2026-11-04).

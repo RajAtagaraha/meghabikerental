@@ -32,15 +32,15 @@ these three values, so changing them here changes them everywhere.
 
 ### 2. Photograph your fleet (highest-impact remaining task)
 
-Six vehicles have photographs. The Meteor 350 and Himalayan are CC0. The
-Classic 350, FZ-S 155, NTorq 125 and Xpulse 200 are Creative Commons photos from
+Four vehicles have photographs. The Meteor 350 and Himalayan are CC0. The
+Classic 350 and Xpulse 200 are Creative Commons photos from
 Wikimedia Commons, credited on the **Photo credits** page (`credits.html`), with
 number plates and passers-by blurred. They show the right model, but not your
 actual bikes.
 
-Two vehicles still show a themed illustration with a **"Photo on request"**
-badge that opens WhatsApp asking for photos of that bike: **Yamaha Ray ZR 125**
-and **Hero Xtreme 125R**. No licensed photo of either exists.
+Four vehicles still show a themed illustration with a **"Photo on request"**
+badge that opens WhatsApp asking for photos of that bike: **Yamaha FZ-S 155**,
+**Yamaha Ray ZR 125**, **TVS NTorq 125** and **Hero Xtreme 125R**.
 
 **So: photograph your own bikes.** It is the single biggest visual improvement
 left, and renters convert better on seeing the actual vehicle anyway.

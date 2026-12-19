@@ -480,3 +480,22 @@ number, and the Draft notices on terms.html and privacy.html were removed. The
 list of still-unknown facts is in PRD.md. terms.html has not been checked by a
 lawyer.
 
+
+## 2026-12-19 — FZ-S 155 and NTorq 125 showroom photos removed
+
+**Context.** A copyright review found every image licensed and correctly
+credited, but the FZ-S 155 and NTorq 125 photos were taken in dealer
+showrooms and carry third-party advertising posters (a TVS Raider ad with a
+rider, an MT-15 banner) in the background. Incidental inclusion is normally
+accepted, but the owner chose to remove them rather than carry the question.
+
+**Decision.** Deleted both files and set `photo: false`; the two cards show the
+illustration and "Photo on request" badge. The `image` fields keep their `.jpg`
+names so an owner photo can be dropped in. Their entries were removed from
+credits.html. This also fixed a credits inaccuracy: the page said every
+credited photo was cropped, but the NTorq was only resized. Both remaining
+credited photos (Classic 350, Xpulse 200) were cropped.
+
+**Still open.** The seven CC0 / public-domain images (Meteor, Himalayan and the
+five landscapes) have no recorded Commons source URL, so their licence cannot
+be re-verified from the repo. Record the source file for each.

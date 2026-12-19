@@ -58,10 +58,10 @@ All rates per day (24 hours), INR.
 
 Source of truth is `BIKES` in `assets/js/data.js`, not this table.
 
-**Photography.** Six vehicles have photographs: Meteor 350 and Himalayan (CC0),
-and Classic 350, FZ-S 155, NTorq 125 and Xpulse 200 (CC BY / CC BY-SA, credited on
-credits.html, plates blurred). The Ray ZR 125 and Xtreme 125R show illustrations
-with a "Photo on request" WhatsApp badge; no licensed photo of either exists.
+**Photography.** Four vehicles have photographs: Meteor 350 and Himalayan (CC0),
+and Classic 350 and Xpulse 200 (CC BY-SA, credited on credits.html, plates
+blurred). The FZ-S 155, Ray ZR 125, NTorq 125 and Xtreme 125R show illustrations
+with a "Photo on request" WhatsApp badge.
 Owner photography of the real fleet is still the better long-term fix.
 
 **Naming note.** The owner's original list read "Yamaha HSR 155", "TVS Ntorg 125",
